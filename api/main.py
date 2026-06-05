@@ -43,7 +43,7 @@ coleccion = db["productos"]
 
 # FastAPI
 app = FastAPI(
-    title="API Repostería Distribuida"
+    title="API Repostería Colombiana"
 )
 
 # Modelo de datos

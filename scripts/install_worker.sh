@@ -9,7 +9,7 @@ sudo dnf install -y python3 python3-pip git
 pip3 install pika celery requests pymongo boto3
 
 # Clonar repositorio
-git clone https://github.com/JSeb2207/Web27Reposterie.git /home/ec2-user/app
+git clone https://github.com/Nicolasgm13/CloudBakeryPlatform.git /home/ec2-user/app
 
 chown -R ec2-user:ec2-user /home/ec2-user/app
 

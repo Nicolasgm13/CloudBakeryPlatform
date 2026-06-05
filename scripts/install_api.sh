@@ -18,7 +18,7 @@ sudo usermod -aG docker ec2-user
 
 # Clonar repositorio solo si no existe
 if [ ! -d "/home/ec2-user/app" ]; then
-  git clone https://github.com/JSeb2207/Web27Reposterie.git /home/ec2-user/app
+  git clone https://github.com/Nicolasgm13/CloudBakeryPlatform.git /home/ec2-user/app
 fi
 
 sudo chown -R ec2-user:ec2-user /home/ec2-user/app

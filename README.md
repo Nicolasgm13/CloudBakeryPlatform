@@ -1,6 +1,6 @@
-# API de Gestión de Productos de Pastelería Colombiana
+# API de Gestión de Productos de reposteria Colombiana
 
-API desarrollada con **FastAPI** para la gestión de productos de repostería. Permite crear, consultar, actualizar y eliminar productos almacenados en **MongoDB**, utilizando una arquitectura distribuida basada en **RabbitMQ** y Workers consumidores.
+API desarrollada con **FastAPI** para la gestión de productos de una reposterìa tipica Colombiana. Permite crear, consultar, actualizar y eliminar productos almacenados en **MongoDB**, utilizando una arquitectura distribuida basada en **RabbitMQ** y Workers consumidores.
 
 ---
 
@@ -77,10 +77,10 @@ Obtiene todos los productos registrados.
 [
   {
     "_id": "id_generado",
-    "item": "Brownie",
-    "precio": 8000,
-    "categoria": "Chocolate",
-    "stock": 12,
+    "item": "Postre de milo",
+    "precio": 5000,
+    "categoria": "Milo",
+    "stock": 15,
     "fecha_creacion": "2026-05-14 03:40:49"
   }
 ]
@@ -117,13 +117,13 @@ Elimina un producto por su ID.
 ### 1. Clonar el repositorio
 
 ```bash
-git clone -b master --single-branch https://github.com/JSeb2207/Web27Reposterie.git
+git clone -b master --single-branch https://github.com/Nicolasgm13/CloudBakeryPlatform
 ```
 
 ### 2. Entrar al proyecto
 
 ```bash
-cd Web27Reposterie
+cd CloudBakeryPlatform
 ```
 
 ### 3. Crear archivo `.env`
