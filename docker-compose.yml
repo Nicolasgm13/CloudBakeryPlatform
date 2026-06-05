@@ -1,0 +1,80 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+
+    container_name: reposteria_api
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - mongodb
+      - rabbitmq
+
+    environment:
+      MONGO_URL: ${MONGO_URL}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      SSM_RABBITMQ_PARAM: ${SSM_RABBITMQ_PARAM}
+
+    restart: always
+
+  consumer:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+
+    command: python worker/consumer.py
+
+    container_name: reposteria_consumer
+
+    depends_on:
+      - mongodb
+      - rabbitmq
+
+    environment:
+      MONGO_URL: ${MONGO_URL}
+      RABBITMQ_HOST: ${RABBITMQ_HOST}
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+
+    restart: always
+
+  mongodb:
+    image: mongo:latest
+
+    container_name: mongodb_reposteria
+
+    ports:
+      - "27017:27017"
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: reposteria
+
+    volumes:
+      - mongo_data:/data/db
+
+    restart: always
+
+  rabbitmq:
+    image: rabbitmq:3-management
+
+    container_name: rabbitmq_reposteria
+
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+
+    restart: always
+
+volumes:
+  mongo_data:
